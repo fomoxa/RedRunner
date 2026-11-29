@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generator": "fomoxac 0.2.3",
-  "schema_fingerprint": "sha256:186ac2bbec1f599f1249c8a40246095b900c24da1f63de2799d1387ac8b49e26",
+  "schema_fingerprint": "sha256:de141a04ef811430eb65579e7f5f9c467a77cd41f03a689e64ffaa2b9febf5a2",
   "sha256_of": "each file with its `// generated-at:` line emptied, so an unchanged schema keeps an unchanged digest",
   "sources": {
     "Assets/Scripts/RedRunner/Networking/Generated/StateModels/LevelState.cs": {
@@ -398,6 +398,20 @@
         }
       ]
     },
+    "FomoxaSystemModels/ObjectFrame.cs": {
+      "models": [
+        "ObjectFrame"
+      ],
+      "outputs": [
+        {
+          "path": "Assets/Scripts/RedRunner/Networking/Generated/ObjectFrameNetCodec.cs",
+          "model": "ObjectFrame",
+          "codec": "net",
+          "fingerprint": "sha256:8d9b85b3f4cc9f7cf2df545bd3e8feaf40267221f3086fc63fde1cbcf3003314",
+          "sha256": "15783111caeab5228e3ad139cbd187812dcbbd3c35e5e11be6dabf274737c3ae"
+        }
+      ]
+    },
     "FomoxaSystemModels/ObjectOwnerChange.cs": {
       "models": [
         "ObjectOwnerChange"
@@ -761,8 +775,8 @@
           "path": "Assets/Scripts/RedRunner/Networking/Generated/TransformFrameNetCodec.cs",
           "model": "TransformFrame",
           "codec": "net",
-          "fingerprint": "sha256:ad0672be554870461817388ab96a10718381f1b2d19d00fbd460fb9415906bf8",
-          "sha256": "57a66d499abf9d3e1b1290ab5de5707bd3842022b88469411f8082e35fcd37b5"
+          "fingerprint": "sha256:690ba202ea6d1d31962c80c385c90b15f253d6bf94121a806304145dcc1acc52",
+          "sha256": "b19f80669df951e42bcf33a53682f5c64db96a865238a04ea960d1732ae861d9"
         }
       ]
     },
@@ -790,12 +804,12 @@
     {
       "path": "Assets/Scripts/RedRunner/Networking/Generated/Handshake.cs",
       "kind": "handshake",
-      "sha256": "1fa3f76f202037121bd02ffcf81f528a10ebe684ef3b2133eab51de99ee89190"
+      "sha256": "89d9bf3e96b0769546088f39fabb7d53566374e14e854191a87160e4dd589f97"
     },
     {
       "path": "Assets/Scripts/RedRunner/Networking/Generated/NetSchema.cs",
       "kind": "net_schema",
-      "sha256": "7d0067e181c83d61ae4dbf8d664087b9415e4880d66fdd1dab52746978f4dc69"
+      "sha256": "e460413970ed4cb1e11f5b8299d3dd6e02e18ef8ac814c9f26bf3c15636f92a1"
     }
   ]
 }
