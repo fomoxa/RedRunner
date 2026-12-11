@@ -73,7 +73,6 @@ namespace RedRunner.Characters
 		protected Vector2 m_Speed = Vector2.zero;
 		protected float m_CurrentRunSpeed = 0f;
 		protected float m_CurrentSmoothVelocity = 0f;
-		protected readonly RedRunner.Simulation.RunnerMotion m_Motion = new RedRunner.Simulation.RunnerMotion ();
 		protected int m_CurrentFootstepSoundIndex = 0;
 		protected Vector3 m_InitialScale;
 		protected Vector3 m_InitialPosition;
@@ -290,18 +289,6 @@ namespace RedRunner.Characters
 			}
 		}
 
-		public virtual float RunSmoothVelocity
-		{
-			get
-			{
-				return m_Motion.RunSmoothVelocity;
-			}
-			set
-			{
-				m_Motion.RunSmoothVelocity = value;
-			}
-		}
-
 		public RedRunner.Simulation.RunnerSettings Settings
 		{
 			get
@@ -455,18 +442,12 @@ namespace RedRunner.Characters
 			}
 		}
 
-		public virtual void Simulate ( float horizontalAxis, bool jump, bool roll, float deltaTime, bool effects )
+		public virtual void Present ( RedRunner.Simulation.RunnerActions actions, int facing, bool effects )
 		{
-			Fomoxa.Unity.NetworkBody2D body = BodySource != null ? BodySource () : default;
-			if ( !body.IsValid )
-			{
-				return;
-			}
-			RedRunner.Simulation.RunnerActions actions = m_Motion.Simulate ( body.Core, Settings, horizontalAxis, jump, roll, jump && m_GroundCheck.Check (), IsDead.Value, deltaTime );
 			if ( !IsDead.Value )
 			{
 				Vector3 scale = transform.localScale;
-				scale.x = m_Motion.Facing;
+				scale.x = facing;
 				transform.localScale = scale;
 			}
 			if ( effects && ( actions & RedRunner.Simulation.RunnerActions.Jumped ) != 0 )
@@ -582,7 +563,6 @@ namespace RedRunner.Characters
 			m_Block = false;
 			m_CurrentFootstepSoundIndex = 0;
 			transform.localScale = m_InitialScale;
-			m_Motion.Facing = m_InitialScale.x < 0f ? -1 : 1;
 			LinearVelocity = Vector2.zero;
 			m_Skeleton.SetActive ( false, m_Rigidbody2D.linearVelocity );
 		}

@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.fomoxa.networking": "https://github.com/fomoxa/com.fomoxa.networking.git#0.8.0",
-    "com.fomoxa.networking.rapier": "https://github.com/fomoxa/networking-rapier.git?path=com.fomoxa.networking.rapier#0.5.0",
+    "com.fomoxa.networking": "file:../../unity/com.fomoxa.networking",
+    "com.fomoxa.networking.rapier": "file:../../networking-rapier/com.fomoxa.networking.rapier",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.2d.tilemap": "1.0.0",
     "com.unity.ai.navigation": "2.0.14",

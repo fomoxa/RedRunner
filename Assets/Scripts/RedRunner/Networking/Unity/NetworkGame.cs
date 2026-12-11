@@ -16,9 +16,6 @@ namespace RedRunner.Networking
         private NetworkManager m_Manager;
 
         [SerializeField]
-        private NetworkObject m_PlayerPrefab;
-
-        [SerializeField]
         private Vector2 m_SpawnPoint = new Vector2(7.24f, 12.59f);
 
         [SerializeField]
@@ -43,7 +40,6 @@ namespace RedRunner.Networking
 
         private void Start()
         {
-            m_Manager.ServerManager.OnRemoteConnectionState += OnRemoteConnectionState;
             m_Manager.ClientManager.OnClientConnectionState += OnClientConnectionState;
             string[] arguments = Environment.GetCommandLineArgs();
             ushort port = ReadPort(arguments);
@@ -60,9 +56,8 @@ namespace RedRunner.Networking
 
         private void OnDestroy()
         {
-            if (m_Manager != null && m_Manager.ServerManager != null)
+            if (m_Manager != null && m_Manager.ClientManager != null)
             {
-                m_Manager.ServerManager.OnRemoteConnectionState -= OnRemoteConnectionState;
                 m_Manager.ClientManager.OnClientConnectionState -= OnClientConnectionState;
             }
         }
@@ -119,18 +114,6 @@ namespace RedRunner.Networking
             {
                 SetLocalPlayer(null);
             }
-        }
-
-        private void OnRemoteConnectionState(ConnectionStateArgs args)
-        {
-            if (args.State != ConnectionState.Started)
-            {
-                return;
-            }
-
-            NetworkObject player = Instantiate(m_PlayerPrefab, m_SpawnPoint, Quaternion.identity);
-            m_Manager.ServerManager.Spawn(player, args.PeerId);
-            Debug.Log($"[RedRunner] spawned a player for peer {args.PeerId} at {m_SpawnPoint}");
         }
 
         private void OnClientConnectionState(ConnectionStateArgs args)

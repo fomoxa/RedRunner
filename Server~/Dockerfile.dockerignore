@@ -1,0 +1,15 @@
+*
+!com.fomoxa.networking/Runtime/Core
+!com.fomoxa.networking/Runtime/Plugins
+!com.fomoxa.networking/Standalone~
+!unity/com.fomoxa.networking/Runtime/Core
+!unity/com.fomoxa.networking/Runtime/Plugins
+!unity/com.fomoxa.networking/Standalone~
+!networking-rapier/com.fomoxa.networking.rapier/Runtime/Rapier
+!networking-rapier/com.fomoxa.networking.rapier/Runtime/Plugins/Linux
+!RedRunner/Assets/Scripts/RedRunner/Networking
+!RedRunner/Assets/Scripts/RedRunner/Simulation
+!RedRunner/Server~
+**/*.meta
+RedRunner/Server~/bin
+RedRunner/Server~/obj

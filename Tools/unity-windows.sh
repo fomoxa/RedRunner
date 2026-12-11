@@ -6,6 +6,7 @@ WIN_USER="admin"
 PLAY_TIMEOUT=240
 SERVER_PORT=7777
 DOTNET_WIN="/mnt/c/Program Files/dotnet/dotnet.exe"
+DOCKER_WIN="/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe"
 
 MODE="${1:-check}"
 METHOD="$2"
@@ -24,17 +25,19 @@ DST="$ROOT/RedRunner"
 UNITY="/mnt/c/Program Files/Unity/Hub/Editor/$UNITY_VERSION/Editor/Unity.exe"
 LOG_DIR="$REPO/Logs"
 LOG="$LOG_DIR/unity-windows-$MODE.log"
+DOCKER_IMAGE="redrunner-unity-check:aot"
+DOCKER_CONTAINER="redrunner-unity-check"
 
 case "$MODE" in
   check|shots) ;;
-  run|play|play-server|play-console)
+  run|play|play-server|play-console|play-docker)
     if [ -z "$METHOD" ]; then
       echo "usage: $0 $MODE Namespace.Class.Method" >&2
       exit 2
     fi
     ;;
   *)
-    echo "usage: $0 check | shots | run Namespace.Class.Method | play Namespace.Class.Method | play-server Namespace.Class.Method | play-console Namespace.Class.Method" >&2
+    echo "usage: $0 check | shots | run Namespace.Class.Method | play Namespace.Class.Method | play-server Namespace.Class.Method | play-console Namespace.Class.Method | play-docker Namespace.Class.Method" >&2
     exit 2
     ;;
 esac
@@ -79,6 +82,23 @@ start_console_server() {
     "Start-Process -FilePath 'C:\\Program Files\\dotnet\\dotnet.exe' -WindowStyle Hidden -ArgumentList '$project\\bin\\Release\\net9.0\\RedRunner.Server.dll','-port','$SERVER_PORT','-logFile','$WIN_ROOT\\RedRunner\\server.log'$(server_extra_arguments)" \
     >/dev/null 2>&1
   wait_for_server
+}
+
+start_docker_server() {
+  if ! "$DOCKER_WIN" build -f "$WIN_ROOT\\RedRunner\\Server~\\Dockerfile" --build-arg CORE=unity/com.fomoxa.networking -t "$DOCKER_IMAGE" "$WIN_ROOT" > "$LOG_DIR/unity-windows-docker-build.log" 2>&1; then
+    tail -n 20 "$LOG_DIR/unity-windows-docker-build.log" >&2
+    echo "the server image did not build; see $LOG_DIR/unity-windows-docker-build.log" >&2
+    exit 1
+  fi
+  stop_docker_server
+  rm -f "$DST/server.log"
+  "$DOCKER_WIN" run -d --name "$DOCKER_CONTAINER" -p "$SERVER_PORT:$SERVER_PORT/udp" "$DOCKER_IMAGE" -port "$SERVER_PORT" ${SERVER_ARGS:-} >/dev/null
+  "$DOCKER_WIN" logs -f "$DOCKER_CONTAINER" > "$DST/server.log" 2>&1 &
+  wait_for_server
+}
+
+stop_docker_server() {
+  "$DOCKER_WIN" rm -f "$DOCKER_CONTAINER" >/dev/null 2>&1 || true
 }
 
 wait_for_server() {
@@ -154,19 +174,21 @@ ARGS=(-batchmode -nographics -projectPath "$WIN_ROOT\\RedRunner" -logFile "$WIN_
 case "$MODE" in
   check) ARGS+=(-quit) ;;
   run) ARGS+=(-quit -executeMethod "$METHOD") ;;
-  play|play-server|play-console) ARGS+=(-executeMethod "$METHOD") ;;
+  play|play-server|play-console|play-docker) ARGS+=(-executeMethod "$METHOD") ;;
 esac
 
 if [ "$MODE" = play-server ]; then
   start_server
 elif [ "$MODE" = play-console ]; then
   start_console_server
+elif [ "$MODE" = play-docker ]; then
+  start_docker_server
 fi
 
 set +e
 (
   cd "$DST"
-  if [ "$MODE" = play ] || [ "$MODE" = play-server ] || [ "$MODE" = play-console ]; then
+  if [ "$MODE" = play ] || [ "$MODE" = play-server ] || [ "$MODE" = play-console ] || [ "$MODE" = play-docker ]; then
     timeout "$PLAY_TIMEOUT" "$UNITY" "${ARGS[@]}" < /dev/null > /dev/null 2>&1
   else
     "$UNITY" "${ARGS[@]}" < /dev/null > /dev/null 2>&1
@@ -179,7 +201,11 @@ if [ "$EXIT_CODE" -eq 124 ] || [ "$MODE" = play-server ] || [ "$MODE" = play-con
   stop_check_processes
 fi
 
-if [ "$MODE" = play-server ] || [ "$MODE" = play-console ]; then
+if [ "$MODE" = play-docker ]; then
+  stop_docker_server
+fi
+
+if [ "$MODE" = play-server ] || [ "$MODE" = play-console ] || [ "$MODE" = play-docker ]; then
   cp "$DST/server.log" "$LOG_DIR/unity-windows-server.log" 2>/dev/null || true
 fi
 
@@ -214,7 +240,7 @@ if [ "$MODE" != check ]; then
   echo "=== result ==="
   grep -n "PORT-CHECK" "$LOG" || echo "no PORT-CHECK line"
 fi
-if [ "$MODE" = play-server ] || [ "$MODE" = play-console ]; then
+if [ "$MODE" = play-server ] || [ "$MODE" = play-console ] || [ "$MODE" = play-docker ]; then
   echo "=== server ==="
   grep -n "\[RedRunner\]\|Exception" "$LOG_DIR/unity-windows-server.log" | head -40 || echo "no server lines"
 fi

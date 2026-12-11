@@ -1,19 +1,23 @@
+using System;
 using System.Collections.Generic;
+using System.Numerics;
 using Fomoxa.Networking;
 using Fomoxa.Networking.Rapier;
 using Fomoxa.Networking.Simulation;
-using Fomoxa.Unity;
-using Fomoxa.Unity.Rapier;
-using RedRunner.Characters;
+using RedRunner.Networking.Models;
 using RedRunner.Simulation;
-using RedRunner.TerrainGeneration;
-using RedRunner.Utilities;
-using UnityEngine;
-using UnityStandardAssets.CrossPlatformInput;
 
 namespace RedRunner.Networking
 {
-    [RequireComponent(typeof(RedCharacter))]
+    public enum PlayerDeath : byte
+    {
+        Fall,
+        Saw,
+        Spike,
+        Water,
+        Mace,
+    }
+
     [NetworkStateModel("PlayerState")]
     [NetworkInputModel("PlayerInput")]
     [NetworkReconcileModel("PlayerMotion")]
@@ -21,12 +25,6 @@ namespace RedRunner.Networking
     {
         private const float PositionTolerance = 0.01f;
         private const float VelocityTolerance = 0.05f;
-
-        [SerializeField]
-        private float m_RespawnDelay = 2f;
-
-        [SerializeField]
-        private int m_MaxRepeatedTicks = 10;
 
         [NetworkState(OnChanged = nameof(OnDeathChanged))]
         private bool dead;
@@ -58,141 +56,24 @@ namespace RedRunner.Networking
         [NetworkReconcile(Tolerance = VelocityTolerance)]
         private float runSmoothVelocity;
 
-        private RedCharacter m_Character;
-        private NetworkTransform m_NetworkTransform;
-        private NetworkGame m_Game;
-        private bool m_JumpPressed;
-        private bool m_RollPressed;
+        private readonly RunnerMotion m_Motion = new RunnerMotion();
+        private readonly List<RapierCollider> m_Touching = new List<RapierCollider>();
+        private readonly List<NetworkLevel> m_Levels = new List<NetworkLevel>();
+        private NetworkLevel m_Level;
         private uint m_RespawnTick;
-        private bool m_OnRapier;
         private bool m_Held;
         private Vector2 m_HeldAt;
-        private BoxCollider2D m_Sensor;
-        private NetworkLevel m_Level;
-        private readonly List<Collider2D> m_Sources = new List<Collider2D>();
-        private readonly List<RapierCollider> m_Touching = new List<RapierCollider>();
-
-        public RedCharacter Character => m_Character;
-
-        public float RespawnDelay => m_RespawnDelay;
-
-        public int MaxRepeatedTicks => m_MaxRepeatedTicks;
 
         public bool IsDead => dead;
 
-        private void Awake()
-        {
-            m_Character = GetComponent<RedCharacter>();
-            m_NetworkTransform = GetComponent<NetworkTransform>();
-            m_Game = FindFirstObjectByType<NetworkGame>();
-            m_OnRapier = m_Game.Manager.TryGetComponent(out RapierPhysics _);
-            m_Character.BodySource = () => NetworkObject != null ? NetworkObject.Body2D : default;
-            if (m_OnRapier)
-            {
-                m_Sensor = AddGroundSensor(m_Character);
-                m_Character.GroundCheck.Probe = Grounded;
-            }
-        }
+        public PlayerDeath Cause => (PlayerDeath)cause;
 
-        public static BoxCollider2D AddGroundSensor(RedCharacter character)
-        {
-            GroundCheck check = character.GroundCheck;
-            Collider2D probe = check.Collider2D;
-            Vector2 offset = probe is BoxCollider2D box ? box.offset : probe.offset;
-            Vector2 size = probe is BoxCollider2D sized ? sized.size : (Vector2)probe.bounds.size;
-            var sensorObject = new GameObject("Ground Sensor");
-            sensorObject.transform.SetParent(probe.transform, false);
-            var sensor = sensorObject.AddComponent<BoxCollider2D>();
-            sensor.isTrigger = true;
-            sensor.size = new Vector2(size.x, check.RayDistance);
-            sensor.offset = new Vector2(offset.x, offset.y - check.RayDistance * 0.5f);
-            return sensor;
-        }
-
-        private bool Grounded() =>
-            TryGetWorld(out RapierWorld2D world, out BodyHandle body) && RunnerContacts.Grounded(world, body, m_Sources.IndexOf(m_Sensor), m_Level, m_Touching);
-
-        private void DieOfHazards()
-        {
-            if (!TryGetWorld(out RapierWorld2D world, out BodyHandle body))
-            {
-                return;
-            }
-
-            switch (RunnerContacts.Hazard(world, body, m_Sources.Count, Bottom(), m_Level, m_Touching))
-            {
-                case Surface.Water:
-                    m_Character.Die(DeathCause.Water);
-                    break;
-                case Surface.Saw:
-                    m_Character.Die(DeathCause.Saw);
-                    break;
-                case Surface.Spike:
-                    m_Character.Die(DeathCause.Spike);
-                    break;
-                case Surface.Mace:
-                    m_Character.Die(DeathCause.Mace);
-                    break;
-            }
-        }
-
-        private bool TryGetWorld(out RapierWorld2D world, out BodyHandle body)
-        {
-            if (m_Level == null)
-            {
-                m_Level = FindFirstObjectByType<NetworkLevel>();
-            }
-
-            NetworkBody2D networkBody = NetworkObject != null ? NetworkObject.Body2D : default;
-            world = m_Level != null ? m_Level.World : null;
-            body = networkBody.Handle;
-            if (world == null || !networkBody.IsValid)
-            {
-                return false;
-            }
-
-            if (m_Sources.Count == 0)
-            {
-                BodyDescriptions.TryDescribe2D(gameObject, out _, m_Sources);
-            }
-
-            return true;
-        }
-
-        private void HoldWhileDead()
-        {
-            NetworkBody2D body = NetworkObject != null ? NetworkObject.Body2D : default;
-            if (!m_OnRapier || !body.IsValid)
-            {
-                return;
-            }
-
-            if (!m_Character.IsDead.Value)
-            {
-                m_Held = false;
-                return;
-            }
-
-            if (!m_Held)
-            {
-                m_Held = true;
-                m_HeldAt = body.Position;
-            }
-
-            body.State = new NetworkBodyState2D { Position = m_HeldAt, Rotation = body.Rotation };
-        }
-
-        private float Bottom()
-        {
-            var capsule = (CapsuleCollider2D)m_Character.Collider2D;
-            return NetworkObject.Body2D.Position.y + capsule.offset.y - capsule.size.y * 0.5f;
-        }
+        public RunnerMotion Motion => m_Motion;
 
         public override void OnStartServer()
         {
-            m_Character.DecidesDeath = !m_OnRapier;
-            m_Character.CollectsItems = false;
             NetworkManager.TimeManager.OnTick += ServerTick;
+            StartedOnServer();
         }
 
         public override void OnStopServer()
@@ -202,52 +83,87 @@ namespace RedRunner.Networking
 
         public override void OnStartClient()
         {
-            m_Character.CollectsItems = NetworkObject.IsOwner;
-            if (!m_Game.IsServer)
-            {
-                m_Character.DecidesDeath = false;
-                ShowState();
-            }
-
-            if (NetworkObject.IsOwner)
-            {
-                m_Game.SetLocalPlayer(this);
-            }
+            StartedOnClient();
         }
 
         public override void OnStopClient()
         {
-            m_Game.ClearLocalPlayer(this);
+            StoppedOnClient();
         }
 
-        private void Update()
+        protected override void OnGatherInput() => GatherInput();
+
+        protected override void OnApplyInput(InputContext context)
         {
-            if (NetworkObject == null || !NetworkObject.IsOwner)
+            PhysicsBody2D body = NetworkObject.PhysicsBody2D;
+            if (!body.IsValid || !TryGetLevel(out CataloguePlayer player))
             {
                 return;
             }
 
-            m_JumpPressed |= CrossPlatformInputManager.GetButtonDown("Jump");
-            m_RollPressed |= CrossPlatformInputManager.GetButtonDown("Roll");
-        }
-
-        protected override void OnGatherInput()
-        {
-            bool playing = GameManager.Singleton.gameRunning;
-            move = playing ? CrossPlatformInputManager.GetAxis("Horizontal") : 0f;
-            jump = playing && m_JumpPressed;
-            roll = playing && m_RollPressed;
-            m_JumpPressed = false;
-            m_RollPressed = false;
-        }
-
-        protected override void OnApplyInput(InputContext context)
-        {
             float tickDelta = (float)NetworkManager.TimeManager.TickDelta;
             bool fresh = !context.Repeated;
-            float axis = context.RepeatedTicks > m_MaxRepeatedTicks ? 0f : move;
-            m_Character.Simulate(axis, fresh && jump, fresh && roll, tickDelta, !context.Replaying);
+            float axis = context.RepeatedTicks > player.MaxRepeatedTicks ? 0f : move;
+            bool jumping = fresh && jump;
+            RunnerActions actions = m_Motion.Simulate(body, SettingsOf(player), axis, jumping, fresh && roll, jumping && Grounded(), dead, tickDelta);
+            if (!dead)
+            {
+                Vector3 scale = NetworkObject.LocalScale;
+                scale.X = m_Motion.Facing;
+                NetworkObject.LocalScale = scale;
+            }
+
+            Simulated(actions, !context.Replaying);
             HoldWhileDead();
+        }
+
+        protected override void OnCaptureState()
+        {
+            BodyState2D state = NetworkObject.PhysicsBody2D.State;
+            x = state.Position.X;
+            y = state.Position.Y;
+            velocityX = state.Velocity.X;
+            velocityY = state.Velocity.Y;
+            runSmoothVelocity = m_Motion.RunSmoothVelocity;
+        }
+
+        protected override void OnRestoreState()
+        {
+            PhysicsBody2D body = NetworkObject.PhysicsBody2D;
+            BodyState2D state = body.State;
+            state.Position = new Vector2(x, y);
+            state.Velocity = new Vector2(velocityX, velocityY);
+            body.State = state;
+            m_Motion.RunSmoothVelocity = runSmoothVelocity;
+        }
+
+        private bool Grounded() =>
+            TryGetWorld(out RapierWorld2D world, out BodyHandle body, out CataloguePlayer player)
+            && RunnerContacts.Grounded(world, body, (int)player.SensorIndex, m_Level.Built, m_Touching);
+
+        private bool TryGetLevel(out CataloguePlayer player)
+        {
+            if (m_Level == null)
+            {
+                m_Levels.Clear();
+                NetworkManager.FindBehaviours(m_Levels);
+                m_Level = m_Levels.Count > 0 ? m_Levels[0] : null;
+                if (m_Level == null)
+                {
+                    FindClientLevel(ref m_Level);
+                }
+            }
+
+            player = m_Level?.Catalogue?.Player;
+            return player != null;
+        }
+
+        private bool TryGetWorld(out RapierWorld2D world, out BodyHandle body, out CataloguePlayer player)
+        {
+            PhysicsBody2D physicsBody = NetworkObject != null ? NetworkObject.PhysicsBody2D : default;
+            world = NetworkObject != null ? NetworkObject.PhysicsWorld2D as RapierWorld2D : null;
+            body = physicsBody.Handle;
+            return TryGetLevel(out player) && m_Level.Built != null && world != null && physicsBody.IsValid;
         }
 
         private void ServerTick()
@@ -263,86 +179,133 @@ namespace RedRunner.Networking
                 return;
             }
 
-            if (m_OnRapier && !m_Character.IsDead.Value)
-            {
-                DieOfHazards();
-            }
-
-            HoldWhileDead();
-
-            if (!m_Character.IsDead.Value && transform.position.y < 0f)
-            {
-                m_Character.Die(DeathCause.Fall);
-            }
-
-            if (m_Character.IsDead.Value)
-            {
-                dead = true;
-                cause = (byte)m_Character.DeathCause;
-                m_RespawnTick = time.Tick + (uint)Mathf.CeilToInt(m_RespawnDelay * time.TickRate);
-                Debug.Log($"[RedRunner] player {NetworkObject.OwnerId} died: {m_Character.DeathCause}");
-            }
-            else if (TerrainGenerator.Singleton.IsBuilt && transform.position.x >= TerrainGenerator.Singleton.EndX)
-            {
-                Debug.Log($"[RedRunner] player {NetworkObject.OwnerId} reached the end block");
-                Respawn();
-            }
-        }
-
-        private void Respawn()
-        {
-            m_Character.Reset();
-            NetworkBody2D body = NetworkObject.Body2D;
-            NetworkBodyState2D state = body.State;
-            state.Position = m_Game.SpawnPoint;
-            state.Velocity = Vector2.zero;
-            body.State = state;
-            transform.position = new Vector3(m_Game.SpawnPoint.x, m_Game.SpawnPoint.y, transform.position.z);
-            m_NetworkTransform.Teleport();
-            m_Character.RunSmoothVelocity = 0f;
-            dead = false;
-            cause = 0;
-        }
-
-        private void OnDeathChanged(bool previous, bool current) => ShowState();
-
-        private void OnCauseChanged(byte previous, byte current) => ShowState();
-
-        private void ShowState()
-        {
-            if (m_Game.IsServer)
+            if (!TryGetLevel(out CataloguePlayer player))
             {
                 return;
             }
 
-            if (dead && !m_Character.IsDead.Value)
+            PhysicsBody2D physicsBody = NetworkObject.PhysicsBody2D;
+            if (TryGetWorld(out RapierWorld2D world, out BodyHandle body, out _))
             {
-                m_Character.Die((DeathCause)cause);
+                float bottom = physicsBody.Position.Y + player.BottomOffset;
+                Die(DeathOf(RunnerContacts.Hazard(world, body, player.Body.Colliders.Count, bottom, m_Level.Built, m_Touching)));
             }
-            else if (!dead && m_Character.IsDead.Value)
+
+            HoldWhileDead();
+            if (!dead && physicsBody.IsValid && physicsBody.Position.Y < 0f)
             {
-                m_Character.Reset();
+                Die(PlayerDeath.Fall);
+            }
+
+            if (dead)
+            {
+                m_RespawnTick = time.Tick + (uint)Math.Ceiling(player.RespawnDelay * time.TickRate);
+                Log.Info($"[RedRunner] player {NetworkObject.OwnerId} died: {Cause}");
+                Died();
+            }
+            else if (m_Level.Built != null && physicsBody.IsValid && physicsBody.Position.X >= m_Level.Built.EndX)
+            {
+                Log.Info($"[RedRunner] player {NetworkObject.OwnerId} reached the end block");
+                Respawn();
             }
         }
 
-        protected override void OnCaptureState()
+        private void Die(PlayerDeath? death)
         {
-            NetworkBodyState2D state = NetworkObject.Body2D.State;
-            x = state.Position.x;
-            y = state.Position.y;
-            velocityX = state.Velocity.x;
-            velocityY = state.Velocity.y;
-            runSmoothVelocity = m_Character.RunSmoothVelocity;
+            if (!dead && death.HasValue)
+            {
+                dead = true;
+                cause = (byte)death.Value;
+            }
         }
 
-        protected override void OnRestoreState()
+        private void HoldWhileDead()
         {
-            NetworkBody2D body = NetworkObject.Body2D;
-            NetworkBodyState2D state = body.State;
-            state.Position = new Vector2(x, y);
-            state.Velocity = new Vector2(velocityX, velocityY);
+            PhysicsBody2D body = NetworkObject.PhysicsBody2D;
+            if (!body.IsValid)
+            {
+                return;
+            }
+
+            if (!dead)
+            {
+                m_Held = false;
+                return;
+            }
+
+            if (!m_Held)
+            {
+                m_Held = true;
+                m_HeldAt = body.Position;
+            }
+
+            body.State = new BodyState2D { Position = m_HeldAt, Rotation = body.Rotation };
+        }
+
+        private void Respawn()
+        {
+            if (!TryGetLevel(out CataloguePlayer player))
+            {
+                return;
+            }
+
+            var spawn = new Vector2(player.SpawnX, player.SpawnY);
+            dead = false;
+            cause = 0;
+            m_Held = false;
+            m_Motion.Facing = 1;
+            m_Motion.RunSmoothVelocity = 0f;
+            PhysicsBody2D body = NetworkObject.PhysicsBody2D;
+            BodyState2D state = body.State;
+            state.Position = spawn;
+            state.Velocity = Vector2.Zero;
             body.State = state;
-            m_Character.RunSmoothVelocity = runSmoothVelocity;
+            NetworkObject.Position = new Vector3(spawn.X, spawn.Y, NetworkObject.Position.Z);
+            NetworkObject.LocalScale = new Vector3(1f, NetworkObject.LocalScale.Y, NetworkObject.LocalScale.Z);
+            GetBehaviour<NetworkTransform>().Teleport();
+            Respawned();
         }
+
+        private void OnDeathChanged(bool previous, bool current) => LifeChanged();
+
+        private void OnCauseChanged(byte previous, byte current) => LifeChanged();
+
+        private static RunnerSettings SettingsOf(CataloguePlayer player) =>
+            new RunnerSettings(player.RunSpeed, player.MaxRunSpeed, player.RunSmoothTime, player.JumpStrength, player.RollForce);
+
+        private static PlayerDeath? DeathOf(Surface hazard)
+        {
+            switch (hazard)
+            {
+                case Surface.Water:
+                    return PlayerDeath.Water;
+                case Surface.Saw:
+                    return PlayerDeath.Saw;
+                case Surface.Spike:
+                    return PlayerDeath.Spike;
+                case Surface.Mace:
+                    return PlayerDeath.Mace;
+                default:
+                    return null;
+            }
+        }
+
+        partial void GatherInput();
+
+        partial void FindClientLevel(ref NetworkLevel level);
+
+        partial void StartedOnServer();
+
+        partial void StartedOnClient();
+
+        partial void StoppedOnClient();
+
+        partial void Simulated(RunnerActions actions, bool effects);
+
+        partial void Died();
+
+        partial void Respawned();
+
+        partial void LifeChanged();
     }
 }

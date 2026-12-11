@@ -3,45 +3,31 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
-    <LangVersion>9.0</LangVersion>
-    <Nullable>disable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AssemblyName>RedRunner.Server</AssemblyName>
     <RootNamespace>RedRunner.Server</RootNamespace>
-    <Game>..</Game>
+    <Game>$(MSBuildProjectDirectory)/..</Game>
     <Core Condition="'$(Core)' == ''">$(Game)/../com.fomoxa.networking</Core>
     <Rapier Condition="'$(Rapier)' == ''">$(Game)/../networking-rapier/com.fomoxa.networking.rapier</Rapier>
+    <FomoxaRapier>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(Rapier)'))</FomoxaRapier>
+    <Networking>$(Game)/Assets/Scripts/RedRunner/Networking</Networking>
   </PropertyGroup>
 
+  <Import Project="$(Core)/Standalone~/Fomoxa.Networking.Console.props" />
+
   <ItemGroup>
-    <Compile Include="$(Core)/Runtime/Core/**/*.cs" />
-    <Compile Include="$(Core)/Standalone~/**/*.cs" />
-    <Compile Include="$(Rapier)/Runtime/Rapier/**/*.cs" />
-    <Compile Include="$(Game)/Assets/Scripts/RedRunner/Networking/Models/**/*.cs" />
-    <Compile Include="$(Game)/Assets/Scripts/RedRunner/Networking/Generated/**/*.cs" />
+    <Compile Include="$(Networking)/*.cs" />
+    <Compile Include="$(Networking)/Models/**/*.cs" />
+    <Compile Include="$(Networking)/Generated/**/*.cs" Exclude="$(Networking)/Generated/UnityCodecs/**" />
     <Compile Include="$(Game)/Assets/Scripts/RedRunner/Simulation/**/*.cs" />
     <Compile Include="*.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="$(Game)/Assets/Scripts/RedRunner/Networking/LevelCatalogue.bytes" Link="LevelCatalogue.bytes" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(Game)/Assets/Scripts/RedRunner/Networking/Generated/*.fomoxascene" Link="Scenes/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(Rapier)/Runtime/Plugins/Linux/x86_64/libfomoxa_rapier.so" Link="libfomoxa_rapier.so" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(Rapier)/Runtime/Plugins/Windows/x86_64/fomoxa_rapier.dll" Link="fomoxa_rapier.dll" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="Fomoxa.Attributes">
-      <HintPath>$(Core)/Runtime/Plugins/Fomoxa.Attributes.dll</HintPath>
-    </Reference>
-    <Reference Include="Fomoxa.Net">
-      <HintPath>$(Core)/Runtime/Plugins/Fomoxa.Net.dll</HintPath>
-    </Reference>
-    <Reference Include="Fomoxa.Net.WebSockets">
-      <HintPath>$(Core)/Runtime/Plugins/Fomoxa.Net.WebSockets.dll</HintPath>
-    </Reference>
-    <PackageReference Include="BouncyCastle.Cryptography" Version="2.6.2" />
+    <None Include="$(Networking)/LevelCatalogue.bytes" Link="LevelCatalogue.bytes" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(Networking)/Generated/*.fomoxascene" Link="Scenes/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

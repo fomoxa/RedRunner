@@ -152,7 +152,6 @@ namespace RedRunner.PortChecks
             NetworkGame game = manager.GetComponent<NetworkGame>() ?? manager.gameObject.AddComponent<NetworkGame>();
             var gameSerialized = new SerializedObject(game);
             gameSerialized.FindProperty("m_Manager").objectReferenceValue = manager;
-            gameSerialized.FindProperty("m_PlayerPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<NetworkObject>(PlayerPrefabPath);
             gameSerialized.ApplyModifiedPropertiesWithoutUndo();
 
             StartScreen startScreen = FindInScene<StartScreen>(scene);
