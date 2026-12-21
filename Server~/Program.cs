@@ -37,7 +37,7 @@ namespace RedRunner.Server
                     FomoxaPrefabs.RedRunnerId,
                     FomoxaPrefabs.RedRunnerFingerprint,
                     () => new NetworkBehaviour[] { new NetworkTransform(syncRotation: false, syncScale: true), new NetworkPlayer() },
-                    new PrefabOptions { Body2D = PlayerBody(catalogue.Player) });
+                    new PrefabOptions { Bodies = new PrefabBodies(body2D: PlayerBody(catalogue.Player)) });
                 manager.Prefabs.RegisterSceneBehaviour(() => new NetworkLevel { Catalogue = catalogue, LevelPhysics = new ConsoleLevelPhysics(physics) });
                 if (options.Remaining.Contains("-log-paths"))
                 {

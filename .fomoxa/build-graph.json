@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generator": "fomoxac 0.2.3",
-  "schema_fingerprint": "sha256:f0a45d79832b6968d70eaa44c9c1cefbbc2a6ce57ebf98faa58487ccd08d73ca",
+  "schema_fingerprint": "sha256:4bbc89a5a8b66d5194c7dcf2465c6c5c8850e9e899a655fc57a373d6a9d2d6da",
   "sha256_of": "each file with its `// generated-at:` line emptied, so an unchanged schema keeps an unchanged digest",
   "sources": {
     "Assets/Scripts/RedRunner/Networking/Generated/StateModels/LevelState.cs": {
@@ -121,8 +121,8 @@
           "path": "Assets/Scripts/RedRunner/Networking/Generated/AnimatorStateNetCodec.cs",
           "model": "AnimatorState",
           "codec": "net",
-          "fingerprint": "sha256:946dea7480b40eb311c883b63d50dfe5b44739433bfe17780a05bbf5102edc27",
-          "sha256": "1bf40ad270fdface8497672ba84bc90aa07df94792c6e4428e3d134e7f8ba6ce"
+          "fingerprint": "sha256:9050832b72e3eb957f2462d8f787fdb5509d0f1bf5001b1011bfa6bf30bd3915",
+          "sha256": "f70938a2db02d10e1d9e91a5172162fd6012db7d7b0b9110e84a34a944ed5785"
         }
       ]
     },
@@ -860,12 +860,12 @@
     {
       "path": "Assets/Scripts/RedRunner/Networking/Generated/Handshake.cs",
       "kind": "handshake",
-      "sha256": "9ec654ecf73b6f8daea29713af9e943cbb0070216d725d72d3acff5bb85e7a23"
+      "sha256": "b6cd0c880c61d5ecee0b777793bbac0604bf43348c16895d1a458a7b64f19c8e"
     },
     {
       "path": "Assets/Scripts/RedRunner/Networking/Generated/NetSchema.cs",
       "kind": "net_schema",
-      "sha256": "1ae485f22a2827f517eb68dae45b83fa3175c1d13f5dafec50027823bdb49740"
+      "sha256": "98b3176b7330257c888198fe4be36efcb99a2aa80c67c40e9fe441e59356b776"
     }
   ]
 }
