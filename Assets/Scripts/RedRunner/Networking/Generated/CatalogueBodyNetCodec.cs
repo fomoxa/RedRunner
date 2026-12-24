@@ -5,8 +5,8 @@
 // model: CatalogueBody
 // codec: net
 // fingerprint: sha256:b2dae741cb37241b350497194054a8daae3d6deef58ec0fe237b92c613d17932
-// fomoxac-version: 0.2.3
-// generated-at: 2026-11-11T02:08:52Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T10:30:02Z
 
 namespace Generated
 {
@@ -63,7 +63,7 @@ public static class CatalogueBodyNetCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>
@@ -72,9 +72,11 @@ public static class CatalogueBodyNetCodec
         value.X = reader.FieldAbsent() ? 0f : reader.ReadF32();
         value.Y = reader.FieldAbsent() ? 0f : reader.ReadF32();
         var bodyValue = value.Body;
+        int bodyValueOuter = reader.EnterNested();
         SceneFileBody2DNetCodec.Decode(ref reader, ref bodyValue);
+        reader.LeaveNested(bodyValueOuter);
         value.Body = bodyValue;
-        int surfacesValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int surfacesValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(4);
         var surfacesValueList = ArrayField.Reuse(value.Surfaces, surfacesValueCount);
         for (int i = 0; i < surfacesValueCount; i++)
         {
@@ -90,7 +92,7 @@ public static class CatalogueBodyNetCodec
         }
         ArrayField.Trim(surfacesValueList, surfacesValueCount);
         value.Surfaces = surfacesValueList;
-        int topsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int topsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(4);
         var topsValueList = ArrayField.Reuse(value.Tops, topsValueCount);
         for (int i = 0; i < topsValueCount; i++)
         {
@@ -106,7 +108,7 @@ public static class CatalogueBodyNetCodec
         }
         ArrayField.Trim(topsValueList, topsValueCount);
         value.Tops = topsValueList;
-        int cycleValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int cycleValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(4);
         var cycleValueList = ArrayField.Reuse(value.Cycle, cycleValueCount);
         for (int i = 0; i < cycleValueCount; i++)
         {

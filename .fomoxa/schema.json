@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generator": "fomoxac 0.2.3",
-  "fingerprint": "sha256:4bbc89a5a8b66d5194c7dcf2465c6c5c8850e9e899a655fc57a373d6a9d2d6da",
-  "fingerprint_u64": "0x4BBC89A5A8B66D51",
+  "generator": "fomoxac 0.2.4",
+  "fingerprint": "sha256:c8eef8366e890d438b2ddaccd860206a25f8b8545f5b15c04405c2bd4b41302c",
+  "fingerprint_u64": "0xC8EEF8366E890D43",
   "models": {
     "AnimatorAuthority": {
       "source": "FomoxaSystemModels/AnimatorAuthority.cs",
@@ -1851,6 +1851,41 @@
         }
       }
     },
+    "ObjectIdGrant": {
+      "source": "FomoxaSystemModels/ObjectIdGrant.cs",
+      "fingerprint": "sha256:2e9c50f1533317585367dfaf3d774ab4f02e8c2eaffc38b71691d73c95ba0e6c",
+      "codecs": [
+        "net"
+      ],
+      "fields": [
+        {
+          "name": "Ids",
+          "type": "Array<u32>",
+          "codecs": [
+            "net"
+          ]
+        }
+      ],
+      "messages": {
+        "net": {
+          "id": "0x4E6C5E5B",
+          "fingerprint": "sha256:32602885da634e8d10c676f66510b5589a8c81dbbd3ca504e7cfdfe67d68a78f",
+          "fingerprint_u64": "0x32602885DA634E8D",
+          "prefixes": [
+            "sha256:32602885da634e8d10c676f66510b5589a8c81dbbd3ca504e7cfdfe67d68a78f"
+          ],
+          "prefixes_u64": [
+            "0x32602885DA634E8D"
+          ],
+          "fields": [
+            {
+              "name": "Ids",
+              "type": "Array<u32>"
+            }
+          ]
+        }
+      }
+    },
     "ObjectNestedSpawn": {
       "source": "FomoxaSystemModels/ObjectNestedSpawn.cs",
       "fingerprint": "sha256:b33641af7435bea088755fdd93e4e30684ac24348cede027ce39faaf69cf5227",
@@ -2445,6 +2480,89 @@
             },
             {
               "name": "ParentId",
+              "type": "u32"
+            }
+          ]
+        }
+      }
+    },
+    "OwnershipAnswer": {
+      "source": "FomoxaSystemModels/OwnershipAnswer.cs",
+      "fingerprint": "sha256:7eb54b89445913367e8c8110d7b9232471db5a017eaaa842a989e77c44b4383c",
+      "codecs": [
+        "net"
+      ],
+      "fields": [
+        {
+          "name": "ObjectId",
+          "type": "u32",
+          "codecs": [
+            "net"
+          ]
+        },
+        {
+          "name": "Accepted",
+          "type": "bool",
+          "codecs": [
+            "net"
+          ]
+        }
+      ],
+      "messages": {
+        "net": {
+          "id": "0xC117A899",
+          "fingerprint": "sha256:07961e27aabd65132d75ff40cc4aa4c8051abda8dba20521336c4303c55fbdfb",
+          "fingerprint_u64": "0x07961E27AABD6513",
+          "prefixes": [
+            "sha256:8ec09d3ad470faf3676f6a07b3d5a245f693fb54a3e363737d1a4744bed88bc3",
+            "sha256:07961e27aabd65132d75ff40cc4aa4c8051abda8dba20521336c4303c55fbdfb"
+          ],
+          "prefixes_u64": [
+            "0x8EC09D3AD470FAF3",
+            "0x07961E27AABD6513"
+          ],
+          "fields": [
+            {
+              "name": "ObjectId",
+              "type": "u32"
+            },
+            {
+              "name": "Accepted",
+              "type": "bool"
+            }
+          ]
+        }
+      }
+    },
+    "OwnershipRequest": {
+      "source": "FomoxaSystemModels/OwnershipRequest.cs",
+      "fingerprint": "sha256:2f8a6ac08dff2cef88ca824cbc22eb4345e306abea74cd55a51f2554506f7305",
+      "codecs": [
+        "net"
+      ],
+      "fields": [
+        {
+          "name": "ObjectId",
+          "type": "u32",
+          "codecs": [
+            "net"
+          ]
+        }
+      ],
+      "messages": {
+        "net": {
+          "id": "0x973EAC80",
+          "fingerprint": "sha256:4248dcc0899cced3616dd39b3ceef83483bf06ab949eacadeb86f924fc0114f1",
+          "fingerprint_u64": "0x4248DCC0899CCED3",
+          "prefixes": [
+            "sha256:4248dcc0899cced3616dd39b3ceef83483bf06ab949eacadeb86f924fc0114f1"
+          ],
+          "prefixes_u64": [
+            "0x4248DCC0899CCED3"
+          ],
+          "fields": [
+            {
+              "name": "ObjectId",
               "type": "u32"
             }
           ]

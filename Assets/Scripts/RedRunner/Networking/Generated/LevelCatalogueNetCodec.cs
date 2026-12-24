@@ -5,8 +5,8 @@
 // model: LevelCatalogue
 // codec: net
 // fingerprint: sha256:767e9a6b7ca96eba11f3d34108cdfa90acf5a70ee33149eaca9b2383e1a203b9
-// fomoxac-version: 0.2.3
-// generated-at: 2026-11-11T02:08:52Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T10:30:02Z
 
 namespace Generated
 {
@@ -67,7 +67,7 @@ public static class LevelCatalogueNetCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>
@@ -77,8 +77,9 @@ public static class LevelCatalogueNetCodec
         value.StartCount = reader.FieldAbsent() ? 0 : reader.ReadU32();
         value.MiddleCount = reader.FieldAbsent() ? 0 : reader.ReadU32();
         value.EndCount = reader.FieldAbsent() ? 0 : reader.ReadU32();
-        int startBlocksValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int startBlocksValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(24);
         var startBlocksValueList = ArrayField.Reuse(value.StartBlocks, startBlocksValueCount);
+        int startBlocksValueOuter = reader.EnterNested();
         for (int i = 0; i < startBlocksValueCount; i++)
         {
             var element = i < startBlocksValueList.Count ? startBlocksValueList[i] : new RedRunner.Networking.Models.CatalogueBlock();
@@ -92,10 +93,12 @@ public static class LevelCatalogueNetCodec
                 startBlocksValueList.Add(element);
             }
         }
+        reader.LeaveNested(startBlocksValueOuter);
         ArrayField.Trim(startBlocksValueList, startBlocksValueCount);
         value.StartBlocks = startBlocksValueList;
-        int middleBlocksValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int middleBlocksValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(24);
         var middleBlocksValueList = ArrayField.Reuse(value.MiddleBlocks, middleBlocksValueCount);
+        int middleBlocksValueOuter = reader.EnterNested();
         for (int i = 0; i < middleBlocksValueCount; i++)
         {
             var element = i < middleBlocksValueList.Count ? middleBlocksValueList[i] : new RedRunner.Networking.Models.CatalogueBlock();
@@ -109,10 +112,12 @@ public static class LevelCatalogueNetCodec
                 middleBlocksValueList.Add(element);
             }
         }
+        reader.LeaveNested(middleBlocksValueOuter);
         ArrayField.Trim(middleBlocksValueList, middleBlocksValueCount);
         value.MiddleBlocks = middleBlocksValueList;
-        int endBlocksValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int endBlocksValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(24);
         var endBlocksValueList = ArrayField.Reuse(value.EndBlocks, endBlocksValueCount);
+        int endBlocksValueOuter = reader.EnterNested();
         for (int i = 0; i < endBlocksValueCount; i++)
         {
             var element = i < endBlocksValueList.Count ? endBlocksValueList[i] : new RedRunner.Networking.Models.CatalogueBlock();
@@ -126,10 +131,13 @@ public static class LevelCatalogueNetCodec
                 endBlocksValueList.Add(element);
             }
         }
+        reader.LeaveNested(endBlocksValueOuter);
         ArrayField.Trim(endBlocksValueList, endBlocksValueCount);
         value.EndBlocks = endBlocksValueList;
         var playerValue = value.Player;
+        int playerValueOuter = reader.EnterNested();
         CataloguePlayerNetCodec.Decode(ref reader, ref playerValue);
+        reader.LeaveNested(playerValueOuter);
         value.Player = playerValue;
     }
 }

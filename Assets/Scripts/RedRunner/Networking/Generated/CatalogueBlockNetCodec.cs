@@ -5,8 +5,8 @@
 // model: CatalogueBlock
 // codec: net
 // fingerprint: sha256:7cc3349e49a96ef328e709117d6c9efe5c02ea9b2e42024f3cad5a4af65ebf86
-// fomoxac-version: 0.2.3
-// generated-at: 2026-11-11T02:08:52Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T10:30:02Z
 
 namespace Generated
 {
@@ -67,7 +67,7 @@ public static class CatalogueBlockNetCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>
@@ -75,8 +75,9 @@ public static class CatalogueBlockNetCodec
     {
         value.Width = reader.FieldAbsent() ? 0f : reader.ReadF32();
         value.Probability = reader.FieldAbsent() ? 0f : reader.ReadF32();
-        int staticsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int staticsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(47);
         var staticsValueList = ArrayField.Reuse(value.Statics, staticsValueCount);
+        int staticsValueOuter = reader.EnterNested();
         for (int i = 0; i < staticsValueCount; i++)
         {
             var element = i < staticsValueList.Count ? staticsValueList[i] : new Fomoxa.Networking.Messaging.SceneFileCollider2D();
@@ -90,9 +91,10 @@ public static class CatalogueBlockNetCodec
                 staticsValueList.Add(element);
             }
         }
+        reader.LeaveNested(staticsValueOuter);
         ArrayField.Trim(staticsValueList, staticsValueCount);
         value.Statics = staticsValueList;
-        int staticSurfacesValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int staticSurfacesValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(4);
         var staticSurfacesValueList = ArrayField.Reuse(value.StaticSurfaces, staticSurfacesValueCount);
         for (int i = 0; i < staticSurfacesValueCount; i++)
         {
@@ -108,7 +110,7 @@ public static class CatalogueBlockNetCodec
         }
         ArrayField.Trim(staticSurfacesValueList, staticSurfacesValueCount);
         value.StaticSurfaces = staticSurfacesValueList;
-        int staticTopsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int staticTopsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(4);
         var staticTopsValueList = ArrayField.Reuse(value.StaticTops, staticTopsValueCount);
         for (int i = 0; i < staticTopsValueCount; i++)
         {
@@ -124,8 +126,9 @@ public static class CatalogueBlockNetCodec
         }
         ArrayField.Trim(staticTopsValueList, staticTopsValueCount);
         value.StaticTops = staticTopsValueList;
-        int bodiesValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int bodiesValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(47);
         var bodiesValueList = ArrayField.Reuse(value.Bodies, bodiesValueCount);
+        int bodiesValueOuter = reader.EnterNested();
         for (int i = 0; i < bodiesValueCount; i++)
         {
             var element = i < bodiesValueList.Count ? bodiesValueList[i] : new RedRunner.Networking.Models.CatalogueBody();
@@ -139,6 +142,7 @@ public static class CatalogueBlockNetCodec
                 bodiesValueList.Add(element);
             }
         }
+        reader.LeaveNested(bodiesValueOuter);
         ArrayField.Trim(bodiesValueList, bodiesValueCount);
         value.Bodies = bodiesValueList;
     }

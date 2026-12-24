@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generator": "fomoxac 0.2.3",
-  "schema_fingerprint": "sha256:4bbc89a5a8b66d5194c7dcf2465c6c5c8850e9e899a655fc57a373d6a9d2d6da",
+  "generator": "fomoxac 0.2.4",
+  "schema_fingerprint": "sha256:c8eef8366e890d438b2ddaccd860206a25f8b8545f5b15c04405c2bd4b41302c",
   "sha256_of": "each file with its `// generated-at:` line emptied, so an unchanged schema keeps an unchanged digest",
   "sources": {
     "Assets/Scripts/RedRunner/Networking/Generated/StateModels/LevelState.cs": {
@@ -14,7 +14,7 @@
           "model": "LevelState",
           "codec": "net",
           "fingerprint": "sha256:e5bf31398fd224e97328ec2d21d97316db0f0a03bce2cf9d1ef767481e1319e0",
-          "sha256": "ea357035316eaa08b3e00c65bcb7ab1f064c75dfe6e7d042b7d506d4247ad46e"
+          "sha256": "ca2ce6f7749caeadcc440130b1dd833187888a2a216db1fbf9f50a4ff1e69ffc"
         }
       ]
     },
@@ -28,7 +28,7 @@
           "model": "PlayerInput",
           "codec": "net",
           "fingerprint": "sha256:51afd23f3e82970700c68a77ebbfcb4e0a02f7d639187d4df0479e049367a1d3",
-          "sha256": "8d95feb3646a7ae34203decb67b3a448251483eb90c75162c3d8b8ddb177b0ce"
+          "sha256": "d8604291c651dd260b61c5f56bc6dbfe817f5cc654fc61bdde7c3ef6fb5118f0"
         }
       ]
     },
@@ -42,7 +42,7 @@
           "model": "PlayerMotion",
           "codec": "net",
           "fingerprint": "sha256:3d93acdaaa551f1c0db1c6cbe72165a41bb65d91dbec2dc4aaf3e31c1322e665",
-          "sha256": "b5806486c52cfe133b6e84f57878664529abee0fd2be5d38b010f3d8e8c28f46"
+          "sha256": "c74a957e3f6e54957f28eb1f8c945ea4d3c5d21a4235ea2662f12bb85c84fff9"
         }
       ]
     },
@@ -56,7 +56,7 @@
           "model": "PlayerState",
           "codec": "net",
           "fingerprint": "sha256:3a80b150290b08c5190b88dc3ab832231e89506186f08bc58362364584cf2cd2",
-          "sha256": "4a69412e54eed7a3317d75dbccced56178c0c30eb5877d47eac81fff4c706705"
+          "sha256": "9b65d86b100f12ceb48ac4f03adb979110eec48ee77156aa3a96821ec3c1b718"
         }
       ]
     },
@@ -73,28 +73,28 @@
           "model": "CatalogueBlock",
           "codec": "net",
           "fingerprint": "sha256:7cc3349e49a96ef328e709117d6c9efe5c02ea9b2e42024f3cad5a4af65ebf86",
-          "sha256": "3836a13dc54bfa278869ba204cdb004841864d8336fc0d857e7436e28ce03c8d"
+          "sha256": "649e06f5ef7ce19cdf9f291081e315452cc5d2fa175bf873c4d5ad59cb5839a1"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/CatalogueBodyNetCodec.cs",
           "model": "CatalogueBody",
           "codec": "net",
           "fingerprint": "sha256:b2dae741cb37241b350497194054a8daae3d6deef58ec0fe237b92c613d17932",
-          "sha256": "decad3649bba588666f5f823eb1c01dbc508d678cbaf5cee01b2203cf87e1e59"
+          "sha256": "b2313701f9ec96ecfe7695d7815f17c608629782e5661bbd4a4f23f727718182"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/CataloguePlayerNetCodec.cs",
           "model": "CataloguePlayer",
           "codec": "net",
           "fingerprint": "sha256:eca41f9bc4e5af4b6d8a4cca65d2367bb924c68534a40fbcdb74fc1ea27a189e",
-          "sha256": "fee127f12db2c4946e6cd4bbe3d3a5994441c966ab035ab9dad8cfe490dc1cc7"
+          "sha256": "7c6c19f5edb8cd9944e7db4d726fa057614c0e8e1d471793ba93fd7e5dabb3e7"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/LevelCatalogueNetCodec.cs",
           "model": "LevelCatalogue",
           "codec": "net",
           "fingerprint": "sha256:767e9a6b7ca96eba11f3d34108cdfa90acf5a70ee33149eaca9b2383e1a203b9",
-          "sha256": "0d4a3edc9efeaa925a984423346f0a08910913afef3b8e0bf9fe879ae700944b"
+          "sha256": "a5f5f32c06cbc4b8b02208b6b1a041020263b9475a87e192d3fbff22fc701b41"
         }
       ]
     },
@@ -108,7 +108,7 @@
           "model": "AnimatorAuthority",
           "codec": "net",
           "fingerprint": "sha256:c56a81c7d8beff7c729ccdb449dbd2308ea5602bc9e1590e39044200b4481375",
-          "sha256": "25e2b8b984c76386279f8d3e60cf2e10b2edb31f96413bb85e8c37a6ca245287"
+          "sha256": "53adbeb25490efc48ebcd4c7578bbf22d112b52d7d2b6b5ae1fc35f53af1085b"
         }
       ]
     },
@@ -122,7 +122,7 @@
           "model": "AnimatorState",
           "codec": "net",
           "fingerprint": "sha256:9050832b72e3eb957f2462d8f787fdb5509d0f1bf5001b1011bfa6bf30bd3915",
-          "sha256": "f70938a2db02d10e1d9e91a5172162fd6012db7d7b0b9110e84a34a944ed5785"
+          "sha256": "555a20c5eb1c3e2b51c7c87271703fbd760a57feb2824452c6ee7fed0e2665e1"
         }
       ]
     },
@@ -136,7 +136,7 @@
           "model": "CollectionChanges",
           "codec": "net",
           "fingerprint": "sha256:778cc5b9ff4b77392641fd2814d7460b9b1d74dd8688bff019bf3c140a2d395c",
-          "sha256": "aa328467a66e3593a7d5ec0f8f427b0136cbc8d2fc4c7d12d038e659af2d7bea"
+          "sha256": "3eefa46a2f273afd53b5b15ab82818de8754e78477ae14d103f9ee5a3a847eb9"
         }
       ]
     },
@@ -151,14 +151,14 @@
           "model": "CollectionContent",
           "codec": "net",
           "fingerprint": "sha256:5034597a0ca7acad2b6d7c70d2fb928b789990af6b74f8dc7b48d03d50b80822",
-          "sha256": "23e910f85f6cdb8f90c67cd147016a1fcc290e6f5fed5d5450c195f3ece67597"
+          "sha256": "d34543ce896ab466bddb326200afc6c036f5735df1d4a963a9afbee493ffa923"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/CollectionContentsNetCodec.cs",
           "model": "CollectionContents",
           "codec": "net",
           "fingerprint": "sha256:00e656e9699ab4a788432b156a3c87eeeb546c4b3512d41a8b3a8a70a4a4300d",
-          "sha256": "a9436d6cf49dccb67191b1f7ee7ccfceda02412269ac491ac0dc1212ea31b0b3"
+          "sha256": "defe6360c748b4dc778b6aadb00d7d4a89206eb8a807e02457c0af36069d6ad2"
         }
       ]
     },
@@ -172,7 +172,7 @@
           "model": "CollectionResync",
           "codec": "net",
           "fingerprint": "sha256:92cd01c58ecea127454104b838be47780827bb1bb8afba2446305abd08557236",
-          "sha256": "8aae700001e1588fb95713c3304aaf9be275699f8dd4214120c092b8b151c4ee"
+          "sha256": "e3d2ccc2f08e9c8900f037fe77d2b1eda9003b69a63cd5f376a77b28812ae618"
         }
       ]
     },
@@ -197,84 +197,84 @@
           "model": "BoolValue",
           "codec": "net",
           "fingerprint": "sha256:f6751f5012cb8ec6a6f3d6fef90ff79652a6c3c6e68337d95a8c2de60eaad3f4",
-          "sha256": "7a3c80a753cb8cf1aa525277642319f7c33aaee97decaa87906156216dff0de0"
+          "sha256": "b950fc5021572f3fb93b71bb401c24fcd587e8646f1dbf53031bf74ab01bbee1"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/F32ValueNetCodec.cs",
           "model": "F32Value",
           "codec": "net",
           "fingerprint": "sha256:a5c2697936f8585b91db3ecb36c8a6893d8e41349a5ea9b9fafccb63f85e9dd4",
-          "sha256": "3604da59ec6c361dc093bb7502bc6231cd2c6e76737d49c463ef10cd723a651b"
+          "sha256": "afd51cb514fd3f938eee60f461f10bf79ef6ae93a72527a767fcbf15d0f39fc2"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/F64ValueNetCodec.cs",
           "model": "F64Value",
           "codec": "net",
           "fingerprint": "sha256:46bcb9a14ee05a47c1cab11c5a7dfd2598f3cdc4ac62bc876ab090101821e4af",
-          "sha256": "bb11dd762978de12f6ef6393d0e79177533fcba32a74fbd173bd10061418d602"
+          "sha256": "bec7e78e77ab848f617e9ce2ef826f6fd85fa9a4a8cc6df12924f92688436d83"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/I16ValueNetCodec.cs",
           "model": "I16Value",
           "codec": "net",
           "fingerprint": "sha256:39e644fc448a1ec9b59fcba10263277096a4d758fa6ef06c4c2397328c9cf6c3",
-          "sha256": "f9e7abf6dab36cdc84e924bf925ab6ccdee97376d34c6d213adcbd16191fb370"
+          "sha256": "5abc376dfaac543fa6b49d76b89d230f46c4a400c74cbc3bd4631f78fdd74fd5"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/I32ValueNetCodec.cs",
           "model": "I32Value",
           "codec": "net",
           "fingerprint": "sha256:34f409d3dda1ed14c17d3a0ef7f69ee8fae594a4880fb39d039981ae2006c953",
-          "sha256": "1d83ca44eba21e6a092f4ec0606b86f41306804fcffababb4c4455242834f278"
+          "sha256": "f3f71c07c60a8db0247c25d72fbce02550628b6fb7e6241a8e661416889b420a"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/I64ValueNetCodec.cs",
           "model": "I64Value",
           "codec": "net",
           "fingerprint": "sha256:217656529e222e394f055b2df03e964bd6505d51d7f7bc59a9e73a156593e3ba",
-          "sha256": "e9a0d43524f7c4c8762287af59f0b8dc829a9d9bc06385b936d6f5bc8474c7b4"
+          "sha256": "c5805459b0b68dfa7e9fb35d087d7719ff89c90bb8c7a8d08ff65c4216dacc12"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/I8ValueNetCodec.cs",
           "model": "I8Value",
           "codec": "net",
           "fingerprint": "sha256:83826193fa462004b2d995d77e772d366399eb6f03403d78029e1130fab1d5c3",
-          "sha256": "d2e2d9f997b2e5f4cd494fde518d00b7b61b009536c017cdef629908f9f74ce9"
+          "sha256": "4f77f857739f471dcf0e2d2c47ee401b4c6d281688c00451eecfbabd05a9a46e"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/StringValueNetCodec.cs",
           "model": "StringValue",
           "codec": "net",
           "fingerprint": "sha256:b2f90c6b022a24b4a437eae2ab2747cab992abf7716fa17d76af57a6ddc8f656",
-          "sha256": "c4d34360a6a0d69672303a59f57bf4a27ffafcb466deca44f35f94d0ec05294b"
+          "sha256": "c9c17ac60d4167d760cda951bfa2698890cf1903f098347d0b126d26c56a7383"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/U16ValueNetCodec.cs",
           "model": "U16Value",
           "codec": "net",
           "fingerprint": "sha256:249692c4d9afd5c73f1c60f4def5895961718b6bd95bfb285b4c8aa218b6758f",
-          "sha256": "a4c77bf3b3e481b118978c543fa2d73e11715d4d353a17a2f8a9ee5c218f3477"
+          "sha256": "6dc876fa1cf01884982162f83dd7baf8d0f0465cecfd1f5f18ef39caf7f8ab60"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/U32ValueNetCodec.cs",
           "model": "U32Value",
           "codec": "net",
           "fingerprint": "sha256:d9d0cc7362650f7dd609e8c8f9e598ee8156028c7e6e67e00da7b63b23792a68",
-          "sha256": "35db6d61b1526cb2f495323d33da986c4c6fdb3a070e01788a7717535321e3de"
+          "sha256": "db8b7790f3e1e9f728d098b81532f11bc79202629286ca21ca56ae89f562171c"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/U64ValueNetCodec.cs",
           "model": "U64Value",
           "codec": "net",
           "fingerprint": "sha256:2c50b8b30317189e63b92f643e2bcfe586f36c8236c0b2e1a2633942bbed83dd",
-          "sha256": "7b3a07208d63421db8668cedec5619fd2fa303edf6193a8dd6f5ad8474c7b1df"
+          "sha256": "e8d38aace065164e20c8fcf83f205dd1a86bf9f494243cae655d069c03dd92ec"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/U8ValueNetCodec.cs",
           "model": "U8Value",
           "codec": "net",
           "fingerprint": "sha256:414ba260fe687b338166412dfef3f2fd86c1529ab85f0e6e850e73368cd7f65b",
-          "sha256": "4e25cbd628d09ac7a900573ad590a3e3626aede252428ab735e5d466af61a6c9"
+          "sha256": "199e117d40a9ca4d83891fbfa0df54a24b486a33f9cf050643dc876b6982e7f2"
         }
       ]
     },
@@ -288,7 +288,7 @@
           "model": "ConnectToken",
           "codec": "net",
           "fingerprint": "sha256:6f09034f66b2d8cc38188f647d5a5b8a626644b0093e835b4bd9fae5a992c1f9",
-          "sha256": "e0e5893b25cadb15e3c8b5e64a89ed310fc9656947774d97964d110592a17e86"
+          "sha256": "711cd6ede10d2514d1496517868f757071cf3ad2e64703fe3958acaec579a57f"
         }
       ]
     },
@@ -302,7 +302,7 @@
           "model": "ConnectTokenSecret",
           "codec": "net",
           "fingerprint": "sha256:0c607b2e36c3881160b6c9a605b58b1ce927942706863fc88f5fdcc3cf6fb0ec",
-          "sha256": "022766d82a8f1e25dd85cbedf7f2c018260c019df411cce9d5551b658ca6c495"
+          "sha256": "6d33799e6bf5ba56fc66b4f651123917946b0087f9d3537b761d026af6a6991f"
         }
       ]
     },
@@ -316,7 +316,7 @@
           "model": "ConnectionGrant",
           "codec": "net",
           "fingerprint": "sha256:04bcd6e8c0c4cdb2ba61b71da51ab2804f5d979073c6bed54c8cbd136029297f",
-          "sha256": "5bb5d8d10c9c41e9c0cd5f79ce9ea28abceb6317804b79df22152f371b523c31"
+          "sha256": "fd0bf7c54c1846f01e9b489f41e21693c17e0dec2c4dc66006c58ee190077907"
         }
       ]
     },
@@ -330,7 +330,7 @@
           "model": "FragmentPart",
           "codec": "net",
           "fingerprint": "sha256:b56c76e7e9461508d9857285adcdaafeb1368f34e9797e0436e4703c9f462b61",
-          "sha256": "7cc39dc10a1c4e499e3b41c76213f2d32c62a0ec847ae63b4a329cb1c58b341c"
+          "sha256": "d874290a83873f9c0a29a64f38217ec963a4aeb7bb375a61b4957776e8da5571"
         }
       ]
     },
@@ -344,7 +344,7 @@
           "model": "FragmentStart",
           "codec": "net",
           "fingerprint": "sha256:f3f3d65e5a07559896ff6837f6ad6f4319005e610a09edbb9340f8f8d50732b6",
-          "sha256": "aae263b2a362c90c2e39ee048d41639aea17a93cc20230c4ee9577866e252066"
+          "sha256": "f6dba51f136898510783ad127096e1f486208b21cb1490e220a38effff25440b"
         }
       ]
     },
@@ -358,7 +358,7 @@
           "model": "InputFrames",
           "codec": "net",
           "fingerprint": "sha256:0ff27abfb43d4c62327a56de5389c6b43bc9fc74a24bc97c3711b8790e3bb2ce",
-          "sha256": "7ce8220c4537a3899fd44d3dbcd24201817160cbe0d09fd08824a0d4676624fc"
+          "sha256": "edd5b756d93639fd4978e2139b980fd92ddda40c6ebc5ea3d12cf1562464ece1"
         }
       ]
     },
@@ -372,7 +372,7 @@
           "model": "LocalPeer",
           "codec": "net",
           "fingerprint": "sha256:a5d4734ef76f4dfcd539619779903f7f48d2208ba688bd33f635827c3134aa6b",
-          "sha256": "7ab3a34d2f85ff0f919d216a46f309a5653b262e1785b880cd12868ea891604f"
+          "sha256": "dc8781e76817cec05edad21fe86d1cb2a906814806e94cd3469f6b8dbc064e23"
         }
       ]
     },
@@ -387,14 +387,14 @@
           "model": "BundleEntry",
           "codec": "net",
           "fingerprint": "sha256:9adca46177a3570704e3f058abe3ca6e851391cbc460bb7ffa402ec69b68ba34",
-          "sha256": "397d3e03fa5eb111dc5aa70fe911271555b61d160d63b20658f5b5a4dee02803"
+          "sha256": "1484e9784900b0d41b8d4fa5a509290cc65b55810429a11a3ed42e12bf2513ea"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/MessageBundleNetCodec.cs",
           "model": "MessageBundle",
           "codec": "net",
           "fingerprint": "sha256:50cb0322cc54be41084fafb314ee2f3967b6d8b73cf2b231e61afbd04e5a1483",
-          "sha256": "80de59a134ed9ef7c6346087834563c5f3387ea911d1b4b97e63404545207ab6"
+          "sha256": "3c0a7e9141ad2ab70a4486db9221db6d4743b20fbeac39893595e1b46fc76901"
         }
       ]
     },
@@ -408,7 +408,7 @@
           "model": "ObjectDespawn",
           "codec": "net",
           "fingerprint": "sha256:dda307de04ef42963af9d005df6c7c526963d968a3bd55d8fa62d9e0119732f4",
-          "sha256": "7d49185102a77e4c6a16c10c45656c8242098eaf4708db6c81fa9ca3ffadf732"
+          "sha256": "c579a1ef58a4528dea90f23f37708332a9c0263cdf56d946174fbaf015ecff4d"
         }
       ]
     },
@@ -422,7 +422,21 @@
           "model": "ObjectFrame",
           "codec": "net",
           "fingerprint": "sha256:61114d4c33a1f7c7b75c5284d477be85f522aba7fb346140ba8b30d11224f063",
-          "sha256": "93bbb1c76ed190ee44ff90a975c7666f137ee3c25d9b32e335541545cacec7ef"
+          "sha256": "15b549d299b1160c889d3b579070eaf1e5e58f3ab1c5a1f93dda4b13e08de94e"
+        }
+      ]
+    },
+    "FomoxaSystemModels/ObjectIdGrant.cs": {
+      "models": [
+        "ObjectIdGrant"
+      ],
+      "outputs": [
+        {
+          "path": "Assets/Scripts/RedRunner/Networking/Generated/ObjectIdGrantNetCodec.cs",
+          "model": "ObjectIdGrant",
+          "codec": "net",
+          "fingerprint": "sha256:32602885da634e8d10c676f66510b5589a8c81dbbd3ca504e7cfdfe67d68a78f",
+          "sha256": "211d9ac75a43a68a3cae315c59bade9e6adc71449587dfa141cd42d18ffccf0d"
         }
       ]
     },
@@ -436,7 +450,7 @@
           "model": "ObjectNestedSpawn",
           "codec": "net",
           "fingerprint": "sha256:6321054379aa8f45017a204871c3d137d91aff485e4258746111ce57fdc179ac",
-          "sha256": "511d5649c78ce71facdd07778da849eb5e0bd856dccb739d6961253b0175ac91"
+          "sha256": "3a72d8d0ba62f39cc424755dcff0503b3fcc46062bdfc05e1d2cba00a38606f7"
         }
       ]
     },
@@ -450,7 +464,7 @@
           "model": "ObjectOwnerChange",
           "codec": "net",
           "fingerprint": "sha256:6969477015076f2070dcb0d332dc0aae89d969b5c577d6b142d8b026020ccdb2",
-          "sha256": "871318a836dd98ee94ed2659e0348d8a4c8edfc687181bd373c193268201d62e"
+          "sha256": "c161aa42fb0d18e3c2b9eb75221b067133fe29ee8f3d384ced37c7c0438ee853"
         }
       ]
     },
@@ -464,7 +478,7 @@
           "model": "ObjectParentChange",
           "codec": "net",
           "fingerprint": "sha256:64074fd00a3f75d8f8ba0e0acf4405a498cc7beeb4ce2520cfcc48b6c9b7cbd0",
-          "sha256": "aa89bfffd86bcab27e8b0d83e562129a4b220377803c6c27e129c52fce32dc61"
+          "sha256": "c68b0682b27449aac259c917bc532b9cbf4b1b5d698024e6a51d3a3dc54aa68f"
         }
       ]
     },
@@ -478,7 +492,7 @@
           "model": "ObjectSceneMove",
           "codec": "net",
           "fingerprint": "sha256:8948d8ee1bae70db403c5ca940e01fa517b9ca5fe49dd65ff6a7c8a5ab16ee11",
-          "sha256": "247c91783132fd92dabc749883934b1991ccf75180dac1ef32c1544b5830c6fd"
+          "sha256": "9b96df92d40b5c791ec17e250d8899899c3268c0b49fc3b4d1dadf1da2e95498"
         }
       ]
     },
@@ -492,7 +506,7 @@
           "model": "ObjectSceneSpawn",
           "codec": "net",
           "fingerprint": "sha256:f5b99139b33cbb23409e3190d03f0ffdfad549647a5b42870667b8f8dbef5c55",
-          "sha256": "514f0627e890fbd7a5051ec8af5b0c24551d03835ca9c5d0adeaa7256f1677ef"
+          "sha256": "52d060a05f7e756cf296c4fa9e1cd006f45b63b882e93c64f374a3d0fae96954"
         }
       ]
     },
@@ -506,7 +520,35 @@
           "model": "ObjectSpawn",
           "codec": "net",
           "fingerprint": "sha256:96033e55160e453db72b79fc303a415dac74fcbdeac3baf8a28972ede251ea42",
-          "sha256": "76a35fed544791eeb942fa609656f919338d067562972a96ccc91f34484804ed"
+          "sha256": "f773ce643051dcde8fe9dc56e907b5c699065c07e59fa13941401896ae95cc25"
+        }
+      ]
+    },
+    "FomoxaSystemModels/OwnershipAnswer.cs": {
+      "models": [
+        "OwnershipAnswer"
+      ],
+      "outputs": [
+        {
+          "path": "Assets/Scripts/RedRunner/Networking/Generated/OwnershipAnswerNetCodec.cs",
+          "model": "OwnershipAnswer",
+          "codec": "net",
+          "fingerprint": "sha256:07961e27aabd65132d75ff40cc4aa4c8051abda8dba20521336c4303c55fbdfb",
+          "sha256": "21d18737b415cb611127f09d65943d5ee2163ffff00687bb278739be9e44b440"
+        }
+      ]
+    },
+    "FomoxaSystemModels/OwnershipRequest.cs": {
+      "models": [
+        "OwnershipRequest"
+      ],
+      "outputs": [
+        {
+          "path": "Assets/Scripts/RedRunner/Networking/Generated/OwnershipRequestNetCodec.cs",
+          "model": "OwnershipRequest",
+          "codec": "net",
+          "fingerprint": "sha256:4248dcc0899cced3616dd39b3ceef83483bf06ab949eacadeb86f924fc0114f1",
+          "sha256": "d46fba4c90e22d698f09f71db98c58929098b86a0e4851ea49e01a18a2c3cb93"
         }
       ]
     },
@@ -520,7 +562,7 @@
           "model": "PeerLeave",
           "codec": "net",
           "fingerprint": "sha256:2ac3087c85a8996638d23e01aa4bc0349c93b0d498a76b5d2a8c69ce0a1324f8",
-          "sha256": "bdfe3ba9c4af0ac0e08afdc25273a12546790ca7adef90affc2ca469a043cac3"
+          "sha256": "cd67d337afb5b836210f2ef00c7fac1750d32ff95344a8c94f2e5671e3cedc45"
         }
       ]
     },
@@ -534,7 +576,7 @@
           "model": "PeerTransfer",
           "codec": "net",
           "fingerprint": "sha256:389f08ce5ffd51b9fdaac4e519f14a40ec775c375482efeebb7b8b8fafe9bc3d",
-          "sha256": "d9e8580c312853dae62a5923058aa667d50672080697c91da1177ededfc0a974"
+          "sha256": "fdfdd8a646005cc3153c04b7f5db9ac5bb646f136ac0bc3ae9babc219391306a"
         }
       ]
     },
@@ -548,7 +590,7 @@
           "model": "ReconcileState",
           "codec": "net",
           "fingerprint": "sha256:3d41c0db5e4f6cc28df831a63e1cf59ab9a5ac37062319cbba04161a5928232a",
-          "sha256": "c877e00d49cfcd65f40bc4d9700c22f7227f9c2d6041f96759fbf2bfdb5daa64"
+          "sha256": "357b2afdce5bc2e985ae24061421fd98f6ac773b6eb678d05bdf95204d28d45d"
         }
       ]
     },
@@ -562,7 +604,7 @@
           "model": "ReliableAck",
           "codec": "net",
           "fingerprint": "sha256:2919cb926d7c0b4b18846f376bddf5fa7fa83924f45afd0b470f3d237a3b6282",
-          "sha256": "9f2680b2eafde3eac0e442c0ead2f73eaad291f6eda0998cb750321bb82359e4"
+          "sha256": "63c8f911bae89f13c3667d56b671ac7967a7c8cdaf9ba19642f0fc331c7e6b93"
         }
       ]
     },
@@ -576,7 +618,7 @@
           "model": "ReliableObjectFrame",
           "codec": "net",
           "fingerprint": "sha256:c65332f12de5ddb1c50f4cb5f54f53e6a98a8c68d22f46b2e62425923ff5cbdc",
-          "sha256": "077ab0b29491e4dd6fc9faadd6e4dee8a2c288b900db608d3b180e98e283c89d"
+          "sha256": "0404bb2338329ab2915fb919941555a0f0bca552c5216eee6a7c7287080b4771"
         }
       ]
     },
@@ -600,77 +642,77 @@
           "model": "SceneFile",
           "codec": "net",
           "fingerprint": "sha256:b81959f8bf2113231984adf88d28bca55a1c8a8b6c8910bc8b04b04a7d5e6b7b",
-          "sha256": "4fcdaea98c6ef40981c0429c7f56fcc39c7e4fa486094f0de96b63afb62f67ca"
+          "sha256": "4612ac3ae98ad5970768d6e820cbd1c635ad01c8b88f25e0c8fff980b488bff0"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneFileBodyNetCodec.cs",
           "model": "SceneFileBody",
           "codec": "net",
           "fingerprint": "sha256:0cbd5189c9f84622e8d64e780c82067754d97599d2427d6cf8c51eb95360dda1",
-          "sha256": "356bd1b48a8a7bd282622cb3a59eb5dc33f7fe51cbe936354d5c05686609b1da"
+          "sha256": "d741d5bb4f615d1915e87e8c5006587f33752ebefd629bc6a934de69b2257e4b"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneFileBody2DNetCodec.cs",
           "model": "SceneFileBody2D",
           "codec": "net",
           "fingerprint": "sha256:417651cb5ee051084858c8107598594368c72af1fadee5f2b7ee7d997a6f4ef9",
-          "sha256": "0884f2552494fd7a81f71c49d86b30ec6a0e832bf4f35bfce815dd455bdbf5ed"
+          "sha256": "6cc3107a9062f65f3177676f97ec2fcb85829af90e023b7a9c35845854fee27e"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneFileChildBodyNetCodec.cs",
           "model": "SceneFileChildBody",
           "codec": "net",
           "fingerprint": "sha256:85f8f108a1a50d11eddb20783bef4e7e40de7e3455de3a673b309eaf33343888",
-          "sha256": "cff73ffe7907850a62f9d0a4fdc8b0d9df6b1c4abdbd7bcceaa5eb356e03762b"
+          "sha256": "09c66eb558438ff0c0ff0993793a5e9ffd8f5fe145ccbc048c9147a8d1eeaef9"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneFileChildBody2DNetCodec.cs",
           "model": "SceneFileChildBody2D",
           "codec": "net",
           "fingerprint": "sha256:9ec638646981c745c6e9423e799c0caa55a9d7733a9987daeb5465834b4ba37f",
-          "sha256": "5cb6bd802078dcf67f666c13411357ba3fa7f80fb48ff400735cbd20ebfa4fbe"
+          "sha256": "99e95946a07284840f87a836a16a2ca797f7d869be0c97890e93e2030f67d7bf"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneFileColliderNetCodec.cs",
           "model": "SceneFileCollider",
           "codec": "net",
           "fingerprint": "sha256:238cb95ef64c099aba9872a2facb0f50f5e96fd636795e4f74b28d08f1766355",
-          "sha256": "eec1e250a341831a7b54cade1f39c339463a09d987319657f3955a50d451c6df"
+          "sha256": "1bfbd0494ae1a6e26a3dc627f53eaf4bf6ab473d57bdcb8897ad4611bad55190"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneFileCollider2DNetCodec.cs",
           "model": "SceneFileCollider2D",
           "codec": "net",
           "fingerprint": "sha256:516e36597924113719c0134fa569c54a07ed5a67a49c79a777ae4af473025648",
-          "sha256": "908197f432097adbb236456b58c6c3fcaf7e456813fc95c4a24ea66fe2a20ea1"
+          "sha256": "b5c95155e5d49240406730d986c401ce22c107c8bb36a81e37e7345d72485c42"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneFileEffector2DNetCodec.cs",
           "model": "SceneFileEffector2D",
           "codec": "net",
           "fingerprint": "sha256:8e65ef010387a36758c24fc6251fc858b8ab399d1ea7c7cd359e72511f67da12",
-          "sha256": "0fbafcc414f7bf3f4a568fbd79406b08695059fff9ec59f80448c078ed20d708"
+          "sha256": "8e51363a55ca3cc7c020e90fd7c9911ed7e278f884ee6dbd795a995c00f983ef"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneFileMaterialNetCodec.cs",
           "model": "SceneFileMaterial",
           "codec": "net",
           "fingerprint": "sha256:18e04a1f8bc79a1691e7b8d8ef0950172e917a40debcb61ba9cdf68fc6ff69ba",
-          "sha256": "119ccea96d6c33b60d3d8fc16b05566d2d99d2626ee5e3733cdb6415df84b404"
+          "sha256": "bc6af51f9541084e0b1e018b6c1edec0db7f97f069290c21e0e2675168e3d767"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneFileObjectNetCodec.cs",
           "model": "SceneFileObject",
           "codec": "net",
           "fingerprint": "sha256:80cb3a05a6fdfc7cc661b3197a3f034a8536701fbc5d3c1a96bf8163c46c62a7",
-          "sha256": "ff4d56567c3d9cdeb6b1370624730bebec4d074659ab3f348bf1020001bbf3f6"
+          "sha256": "b905d5414ffa0b78d9fc9b92f34711191be7996d3dc6b35a700f26995bff4c6b"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneFilePoseNetCodec.cs",
           "model": "SceneFilePose",
           "codec": "net",
           "fingerprint": "sha256:402f32a52f8fc3be9f23697a032122f72f48b9bf8256c2a743e73d5777aa6544",
-          "sha256": "92fbddc36532a50d17c4881591f70ebdea1ab9c182481ce3e54551072dc38a3e"
+          "sha256": "c06ec993d0b5aa61d5b2ac438aae3b1e7083eab6ae8a573f8a5aba5c2b167fcd"
         }
       ]
     },
@@ -685,14 +727,14 @@
           "model": "SceneLoad",
           "codec": "net",
           "fingerprint": "sha256:758cad5cb719fd5944a0f4d06b7c70911441d4e624072ec13ba216d77ad201b9",
-          "sha256": "877bfd2a9b51130e4594d82225beec11445425d59b5cfcd4860092093e0b004e"
+          "sha256": "97394658e87d4f56a7587f728f5f820f93d9984cf60e0a22476fbf7dcc12a81e"
         },
         {
           "path": "Assets/Scripts/RedRunner/Networking/Generated/SceneRefNetCodec.cs",
           "model": "SceneRef",
           "codec": "net",
           "fingerprint": "sha256:1e64f55467f3fcf1b04c9f49864be204a5f689ccde4b45cf77f206e2faba6d2e",
-          "sha256": "06404eb9a93dd1b2cec51ee21799728cec0ffff4e2ba10e73424b612522844ef"
+          "sha256": "8da1c22143402992ccbb69364c77d6544ff4ad987cbc0e5ec0e2d6be938b2be7"
         }
       ]
     },
@@ -706,7 +748,7 @@
           "model": "SceneLoaded",
           "codec": "net",
           "fingerprint": "sha256:d4ba7fc5758aa40087fe6b0295e7db10bed28c47436c5790a3fd222998f23e8a",
-          "sha256": "c55e332e2406da7e1e0d670d8a1fbb454b84ef57ca2100ec0c66908aee46d239"
+          "sha256": "76c6d1599a19f7ec545c9da403cab7f3b47e8f97d0e5607144429ad057ebddf5"
         }
       ]
     },
@@ -720,7 +762,7 @@
           "model": "SceneUnload",
           "codec": "net",
           "fingerprint": "sha256:4e7375e4e9dc5e6887ad0d0601a1be72e7692932474e4ee4b264147bc980beb7",
-          "sha256": "c485cc7759de4d1c629ac4e73e58907c6f7512b8da4207c57eac5ac5b1094f5b"
+          "sha256": "a81c8fa845e2675b4bb7912aba4e34cfaa29c15dbf3267f82e58f062686400ad"
         }
       ]
     },
@@ -734,7 +776,7 @@
           "model": "SessionClose",
           "codec": "net",
           "fingerprint": "sha256:7f93f00ac7a7a60ac302363432c20eb6cb122cb188282d58dd8774864227c097",
-          "sha256": "7f344f84df3d8e1e5232705e0bc7bee98db0e281929b61093864e12a9fee1e9e"
+          "sha256": "e8b27a88de525674e97adf77a96949801ee682c8f0ddd5256b159f0ef43dabb1"
         }
       ]
     },
@@ -748,7 +790,7 @@
           "model": "StateDelta",
           "codec": "net",
           "fingerprint": "sha256:c709753ce0caedb5e7670451807766fa1dac85f57da87f3a52dfad1227ae165c",
-          "sha256": "ed962c08e066fc4e2541a7cab1ae5cc03f9b8764b83fe95c6ec5ab1b72678265"
+          "sha256": "0e2cbc28084099e592b6af0b9a9b33e8ad740cad84272fd5b01f815bbbc4adaa"
         }
       ]
     },
@@ -762,7 +804,7 @@
           "model": "StateResync",
           "codec": "net",
           "fingerprint": "sha256:036db9745ffc78fa23426f2ef3ef2280dc5cd08dbbbf8d29833d2aa7aa72f3dd",
-          "sha256": "ce8efeed4b9d2d1bfa0b7d45bff46e448ff28cbafe0c5f65e2dacbbbe7e61e3b"
+          "sha256": "9e32fc9d0cf7c2dab23e71f4addd8169bf6f339317cd25dea32d9624b65ee014"
         }
       ]
     },
@@ -776,7 +818,7 @@
           "model": "TickPing",
           "codec": "net",
           "fingerprint": "sha256:1d6e28cf0d4b9ab361b7f95524b592406c50d5e9707de7a756d9ddfc70c9d02d",
-          "sha256": "5825c6ae8757d85f721bda4be1d1ae94915a4a32ed43714a0d63f6e4bda6e444"
+          "sha256": "b001ef715dbd522da4ac6496c9e608b61ceddb10ec06a3f4d064d0f4e3566f4c"
         }
       ]
     },
@@ -790,7 +832,7 @@
           "model": "TickPong",
           "codec": "net",
           "fingerprint": "sha256:89fef9f4fb791b95a7bd49fea7f4561222387be3f66218ad068f92f6efcf9981",
-          "sha256": "5271e860f5d41e19e6b3fa8e1d5b4c7e938579b9733add4a54f75e1f121d776f"
+          "sha256": "fd2ca8094350429865d0d0401adae03184f1c2842abde43327071de2bc64d9c6"
         }
       ]
     },
@@ -804,7 +846,7 @@
           "model": "TransferTicket",
           "codec": "net",
           "fingerprint": "sha256:bb195202f6e6b69b11a124639486150c9e5f744bade77b8f67fb7c93570d4b13",
-          "sha256": "e200a5bfa864a3f980d5958150f3dea362bbdef458c8fdd186e9a420eb1b2450"
+          "sha256": "94a53737f9bb5306afd7ad3c82dd63fd90212dd83fa50ab5ecc01e86c917263c"
         }
       ]
     },
@@ -818,7 +860,7 @@
           "model": "TransformAuthority",
           "codec": "net",
           "fingerprint": "sha256:2e6aca390d4c220fd221f2730a9b70f6ef2ebabceda06cfb19cc87cc95227d9e",
-          "sha256": "dad049702fdf4bab65c7634e8bb5ef1a8a6290a0577be71d56143904fb623167"
+          "sha256": "7f0108358df026b1e1b5079d3990f771d2385fac25df754f53c94add5bb8aba3"
         }
       ]
     },
@@ -832,7 +874,7 @@
           "model": "TransformFrame",
           "codec": "net",
           "fingerprint": "sha256:690ba202ea6d1d31962c80c385c90b15f253d6bf94121a806304145dcc1acc52",
-          "sha256": "b19f80669df951e42bcf33a53682f5c64db96a865238a04ea960d1732ae861d9"
+          "sha256": "84e17bea013acbef9a1c1678e23b200dd06b461a9ca962997039265781c9a709"
         }
       ]
     },
@@ -846,7 +888,7 @@
           "model": "TransformSettle",
           "codec": "net",
           "fingerprint": "sha256:671368cb7bbe68d822b56311a3ed8cc74db12fcf9406f2798f6ad42f092f28f5",
-          "sha256": "8c9799f242091aee44fc4b01975defe7fb2bef5cb4d701dce677940f5ac0b6fe"
+          "sha256": "910879687ec454b0c8df7391cc2b65b1b0424f5d548bc77a1e0044b90f171bcc"
         }
       ]
     }
@@ -855,17 +897,17 @@
     {
       "path": "Assets/Scripts/RedRunner/Networking/Generated/Runtime.cs",
       "kind": "runtime",
-      "sha256": "ee1abec709cc3a0d26ff760611ee6277d6e3cff94ca7f7843e255030011dcd56"
+      "sha256": "3c4f2a72c4e55ca58895332794d5d5e5e20f98531c906687edad6b677e383a32"
     },
     {
       "path": "Assets/Scripts/RedRunner/Networking/Generated/Handshake.cs",
       "kind": "handshake",
-      "sha256": "b6cd0c880c61d5ecee0b777793bbac0604bf43348c16895d1a458a7b64f19c8e"
+      "sha256": "281c4cdde77a7bbc7448a52dcb9b601f9ca629ddf748bbae56cae50263a651cc"
     },
     {
       "path": "Assets/Scripts/RedRunner/Networking/Generated/NetSchema.cs",
       "kind": "net_schema",
-      "sha256": "98b3176b7330257c888198fe4be36efcb99a2aa80c67c40e9fe441e59356b776"
+      "sha256": "0b243dc4dfcc114dc34fab9f1f4a3ed15fbe290b65d9f9a27c2a5b58e7ddc346"
     }
   ]
 }
